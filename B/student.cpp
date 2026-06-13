@@ -65,12 +65,47 @@ void editStudent(std::vector<Student>& students) {
     std::cin >> found->gpa;
 
     std::cout << "Cap nhat thanh cong!\n";
+void deleteStudent(std::vector<Student>& students) {
+    int id;
+    std::cout << "Nhap ID sinh vien can xoa: ";
+    std::cin >> id;
+
+    auto it = std::remove_if(students.begin(), students.end(),
+        [id](const Student& s) { return s.id == id; });
+
+    if (it == students.end()) {
+        std::cout << "Khong tim thay sinh vien co ID = " << id << "\n";
+    } else {
+        students.erase(it, students.end());
+        std::cout << "Da xoa sinh vien thanh cong!\n";
+    }
+}
+// Menu chinh cho module Student
+void studentMenu() {
+    std::vector<Student> students;
+    int choice = 0;
+
+    do {
+        std::cout << "\n===== QUAN LY SINH VIEN =====\n";
+        std::cout << "1. Them sinh vien\n";
+        std::cout << "2. Hien thi danh sach\n";
+        std::cout << "3. Sua thong tin sinh vien\n";
+        std::cout << "4. Xoa sinh vien\n";
+        std::cout << "0. Quay lai\n";
+        std::cout << "Chon: ";
+        std::cin >> choice;
+
+        switch (choice) {
+            case 1: addStudent(students); break;
+            case 2: displayStudents(students); break;
+            case 3: editStudent(students); break;
+            case 4: deleteStudent(students); break;
+            case 0: std::cout << "Quay lai menu chinh...\n"; break;
+            default: std::cout << "Lua chon khong hop le!\n"; break;
+        }
+    } while (choice != 0);
 }
 int main() {
-    std::vector<Student> students;
-    addStudent(students);
-    displayStudents(students);
-    editStudent(students);
-    displayStudents(students);
+    studentMenu();
     return 0;
 }
