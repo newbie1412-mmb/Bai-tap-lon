@@ -1,6 +1,7 @@
 #include <iostream>
 #include <vector>
 #include <string>
+#include <algorithm>
 
 struct Student {
     int id;
@@ -37,10 +38,39 @@ void displayStudents(const std::vector<Student>& students) {
         std::cout << s.id << "\t" << s.name << "\t\t" << s.age << "\t" << s.gpa << "\n";
     }
 }
+Student* findStudentById(std::vector<Student>& students, int id) {
+    for (auto& s : students) {
+        if (s.id == id) return &s;
+    }
+    return nullptr;
+}
 
+void editStudent(std::vector<Student>& students) {
+    int id;
+    std::cout << "Nhap ID sinh vien can sua: ";
+    std::cin >> id;
+
+    Student* found = findStudentById(students, id);
+    if (found == nullptr) {
+        std::cout << "Khong tim thay sinh vien co ID = " << id << "\n";
+        return;
+    }
+
+    std::cout << "Nhap ten moi: ";
+    std::cin.ignore();
+    std::getline(std::cin, found->name);
+    std::cout << "Nhap tuoi moi: ";
+    std::cin >> found->age;
+    std::cout << "Nhap GPA moi: ";
+    std::cin >> found->gpa;
+
+    std::cout << "Cap nhat thanh cong!\n";
+}
 int main() {
     std::vector<Student> students;
     addStudent(students);
+    displayStudents(students);
+    editStudent(students);
     displayStudents(students);
     return 0;
 }
